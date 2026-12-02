@@ -1,10 +1,9 @@
-
 PNGS := $(patsubst %.c,%.png,$(wildcard *.c))
 LLS := $(patsubst %.c,%.ll,$(wildcard *.c))
 EXES := $(patsubst %.c,%.exe,$(wildcard *.c))
 
 CC = clang
-OPT=opt
+OPT = opt
 
 all : lls pngs exes
 
@@ -25,7 +24,4 @@ exes: $(EXES)
 	$(CC) $^ -o $@
 
 clean:
-	rm *.ll
-	rm *.png
-	rm .*.dot
-	rm *.exe
+	rm -f *.ll *.png .*.dot *.exe

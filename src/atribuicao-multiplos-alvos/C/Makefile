@@ -3,21 +3,22 @@ CXX = clang++
 LLVMCFG = llvm-config
 OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
-LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags`
+LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
 
-all: atribuicao.exe
 
-atribuicao.exe: atribuicao.o
-	$(CXX) atribuicao.o -o atribuicao.exe $(LDFLAGS)
-	./atribuicao.exe 2> atribuicao.ll
-	$(OPT) -passes=dot-cfg -disable-output atribuicao.ll
-	dot -Tpng .main.dot -o atribuicao_cfg.png
+all: atribuicao-multiplos-alvos.exe
 
-atribuicao.o: atribuicao.c
-	$(CC) -c atribuicao.c -o atribuicao.o $(CFLAGS)
+atribuicao-multiplos-alvos.exe: atribuicao-multiplos-alvos.o
+	$(CXX) atribuicao-multiplos-alvos.o -o atribuicao-multiplos-alvos.exe $(LDFLAGS)
+	./atribuicao-multiplos-alvos.exe 2> atribuicao-multiplos-alvos.ll
+	$(OPT) -passes=dot-cfg -disable-output atribuicao-multiplos-alvos.ll
+	dot -Tpng .main.dot -o atribuicao-multiplos-alvos_cfg.png
 
-out.ll: atribuicao.exe
-	./atribuicao.exe >out.ll 2>&1
+atribuicao-multiplos-alvos.o: atribuicao-multiplos-alvos.c
+	$(CC) -c atribuicao-multiplos-alvos.c -o atribuicao-multiplos-alvos.o $(CFLAGS)
+
+out.ll: atribuicao-multiplos-alvos.exe
+	./atribuicao-multiplos-alvos.exe >out.ll 2>&1
 
 out-phi.ll: out.ll
 	$(OPT) -S -mem2reg <out.ll >out-phi.ll
@@ -30,4 +31,3 @@ out-o1.ll: out.ll
 
 clean:
 	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot
-

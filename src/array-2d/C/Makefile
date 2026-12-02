@@ -3,7 +3,8 @@ CXX = clang++
 LLVMCFG = llvm-config
 OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
-LDFLAGS = -Wall `$(LLVMCFG) --libs core --system-libs` `$(LLVMCFG) --ldflags` 
+LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
+
 
 all: array-2d.exe
 
@@ -13,11 +14,11 @@ array-2d.exe: array-2d.o
 	$(OPT) -passes=dot-cfg -disable-output array-2d.ll
 	dot -Tpng .main.dot -o array-2d_cfg.png
 
-main.o: main.c
-	$(CC) -c main.c -o main.o $(CFLAGS)
+array-2d.o: array-2d.c
+	$(CC) -c array-2d.c -o array-2d.o $(CFLAGS)
 
-out.ll: main.exe
-	./main.exe >out.ll 2>&1
+out.ll: array-2d.exe
+	./array-2d.exe >out.ll 2>&1
 
 out-phi.ll: out.ll
 	$(OPT) -S -mem2reg <out.ll >out-phi.ll
@@ -30,4 +31,3 @@ out-o1.ll: out.ll
 
 clean:
 	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot
-

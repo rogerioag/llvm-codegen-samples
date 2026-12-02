@@ -1,14 +1,18 @@
-CC = clang-3.5
-CXX = clang++-3.5
-LLVMCFG = llvm-config-3.5
-OPT = opt-3.5
+CC = clang
+CXX = clang++
+LLVMCFG = llvm-config
+OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
-LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags` 
+LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
+
 
 all: main.exe
 
 main.exe: main.o
 	$(CXX) main.o -o main.exe $(LDFLAGS)
+	./main.exe 2> main.ll
+	$(OPT) -passes=dot-cfg -disable-output main.ll
+	dot -Tpng .main.dot -o main_cfg.png
 
 main.o: main.c
 	$(CC) -c main.c -o main.o $(CFLAGS)
@@ -27,16 +31,15 @@ out-o1.ll: out.ll
 
 exe-via-obj: main.exe
 	./main.exe
-	llc-3.5 -filetype=obj meu_modulo.bc -o meu_modulo.o
-	llc-3.5 -filetype=obj io.bc -o io.o
-	clang-3.5 meu_modulo.o io.o -o meu_modulo.exe
+	llc -filetype=obj meu_modulo.bc -o meu_modulo.o
+	llc -filetype=obj io.bc -o io.o
+	$(CC) meu_modulo.o io.o -o meu_modulo.exe
 	./meu_modulo.exe
 
 exe-via-link:
-	llvm-link-3.5 meu_modulo.bc io.bc -o meu_modulo-linked.bc
-	clang-3.5 meu_modulo-linked.bc -o meu_modulo-linked.exe
+	llvm-link meu_modulo.bc io.bc -o meu_modulo-linked.bc
+	$(CC) meu_modulo-linked.bc -o meu_modulo-linked.exe
 	./meu_modulo-linked.exe
 
 clean:
-	rm -rvf main.o main.exe out*.ll
-
+	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot

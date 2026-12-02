@@ -1,14 +1,18 @@
-CC = clang-3.5
-CXX = clang++-3.5
-LLVMCFG = llvm-config-3.5
-OPT = opt-3.5
+CC = clang
+CXX = clang++
+LLVMCFG = llvm-config
+OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
-LDFLAGS = -Wall `$(LLVMCFG) --ldflags --libs core executionengine jit interpreter analysis native bitwriter --system-libs`
+LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
+
 
 all: main.exe
 
 main.exe: main.o
 	$(CXX) main.o -o main.exe $(LDFLAGS)
+	./main.exe 2> main.ll
+	$(OPT) -passes=dot-cfg -disable-output main.ll
+	dot -Tpng .main.dot -o main_cfg.png
 
 main.o: main.c
 	$(CC) -c main.c -o main.o $(CFLAGS)
@@ -26,4 +30,4 @@ out-o1.ll: out.ll
 	$(OPT) -S -O1 <out.ll >out-o1.ll
 
 clean:
-	rm -rvf main.o main.exe out*.ll *.bc
+	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot

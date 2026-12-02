@@ -3,7 +3,7 @@ CXX = clang++
 LLVMCFG = llvm-config
 OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
-LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags`
+LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
 
 
 all: call-function.exe
@@ -12,14 +12,13 @@ call-function.exe: call-function.o
 	$(CXX) call-function.o -o call-function.exe $(LDFLAGS)
 	./call-function.exe 2> call-function.ll
 	$(OPT) -passes=dot-cfg -disable-output call-function.ll
-	dot -Tpng .main.dot -o $^-main_cfg.png
-	dot -Tpng .soma.dot -o $^-soma_cfg.png
+	dot -Tpng .main.dot -o call-function_cfg.png
 
 call-function.o: call-function.c
 	$(CC) -c call-function.c -o call-function.o $(CFLAGS)
 
 out.ll: call-function.exe
-	./call-external-function.exe >out.ll 2>&1
+	./call-function.exe >out.ll 2>&1
 
 out-phi.ll: out.ll
 	$(OPT) -S -mem2reg <out.ll >out-phi.ll

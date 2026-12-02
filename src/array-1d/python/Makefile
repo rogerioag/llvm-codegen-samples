@@ -1,16 +1,10 @@
-
 PNGS := $(patsubst %.py,%.png,$(wildcard *.py))
 LLS := $(patsubst %.py,%.ll,$(wildcard *.py))
 EXES := $(patsubst %.py,%.exe,$(wildcard *.py))
 
-#all : if-1.py
-#	python if-1.py
-#	opt -passes=dot-cfg -disable-output if-1.ll
-#	dot -Tpng .main.dot -o if-1_cfg.png
-
 PY = python
 CC = clang
-OPT=opt
+OPT = opt
 
 all : lls pngs exes
 
@@ -22,7 +16,7 @@ exes: $(EXES)
 
 %.png : %.ll
 	$(OPT) -passes=dot-cfg -disable-output $^
-	dot -Tpng .main.dot -o $^_cfg.png
+	dot -Tpng .main.dot -o $^.png
 
 %.ll : %.py
 	$(PY) $^
@@ -31,7 +25,4 @@ exes: $(EXES)
 	$(CC) $^ -o $@
 
 clean:
-	rm *.ll
-	rm *.png
-	rm .*.dot
-	rm *.exe
+	rm -f *.ll *.png .*.dot *.exe

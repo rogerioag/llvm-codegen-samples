@@ -1,9 +1,27 @@
+PNGS := $(patsubst %.c,%.png,$(wildcard *.c))
+LLS := $(patsubst %.c,%.ll,$(wildcard *.c))
+EXES := $(patsubst %.c,%.exe,$(wildcard *.c))
+
 CC = clang
+OPT = opt
 
-all: main
+all : lls pngs exes
 
-main: strings.c
-	$(CC) -emit-llvm -S -c strings.c
+lls: $(LLS)
+
+pngs: $(PNGS)
+
+exes: $(EXES)
+
+%.png : %.ll
+	$(OPT) -passes=dot-cfg -disable-output $^
+	dot -Tpng .main.dot -o $^.png
+
+%.ll : %.c
+	$(CC) -fno-discard-value-names -emit-llvm -S -c $^
+
+%.exe : %.ll
+	$(CC) $^ -o $@
 
 clean:
-	rm -rvf *.ll
+	rm -f *.ll *.png .*.dot *.exe

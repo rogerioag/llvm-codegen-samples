@@ -2,9 +2,9 @@ PNGS := $(patsubst %.py,%.png,$(wildcard *.py))
 LLS := $(patsubst %.py,%.ll,$(wildcard *.py))
 EXES := $(patsubst %.py,%.exe,$(wildcard *.py))
 
-PY = python3
+PY = python
 CC = clang
-OPT=opt
+OPT = opt
 
 all : lls pngs exes
 

@@ -1,22 +1,27 @@
-CC = clang-3.5
+PNGS := $(patsubst %.c,%.png,$(wildcard *.c))
+LLS := $(patsubst %.c,%.ll,$(wildcard *.c))
+EXES := $(patsubst %.c,%.exe,$(wildcard *.c))
 
-all: compile bc ll
+CC = clang
+OPT = opt
 
-compile:
-	$(CC) hello.c -o hello.exe
-	./hello.exe
+all : lls pngs exes
 
-bc: hello.c
-	$(CC) -emit-llvm -S -c hello.c -o hello.bc
-	lli-3.5 hello.bc
-	$(CC) hello.bc -o hello.exe
-	./hello.exe
+lls: $(LLS)
 
-ll: hello.c
-	$(CC) -c hello.c -S -emit-llvm -o hello.ll
-	llc-3.5 hello.ll -o hello.s
-	gcc hello.s -o hello-gcc.exe
-	$(CC) hello.s -o hello-clang.exe
+pngs: $(PNGS)
+
+exes: $(EXES)
+
+%.png : %.ll
+	$(OPT) -passes=dot-cfg -disable-output $^
+	dot -Tpng .main.dot -o $^.png
+
+%.ll : %.c
+	$(CC) -fno-discard-value-names -emit-llvm -S -c $^
+
+%.exe : %.ll
+	$(CC) $^ -o $@
 
 clean:
-	rm -rvf *.ll
+	rm -f *.ll *.png .*.dot *.exe

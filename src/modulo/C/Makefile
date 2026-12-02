@@ -31,5 +31,3 @@ out-o1.ll: out.ll
 
 clean:
 	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot
-
-

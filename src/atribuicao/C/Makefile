@@ -3,7 +3,8 @@ CXX = clang++
 LLVMCFG = llvm-config
 OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
-LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags`
+LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
+
 
 all: atribuicao.exe
 
@@ -30,4 +31,3 @@ out-o1.ll: out.ll
 
 clean:
 	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot
-

@@ -3,22 +3,22 @@ CXX = clang++
 LLVMCFG = llvm-config
 OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
-LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags`
+LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
 
 
-all: call-function.exe
+all: function-with-multiple-return-values.exe
 
-call-function.exe: call-function.o
-	$(CXX) call-function.o -o call-function.exe $(LDFLAGS)
-	./call-function.exe 2> call-function.ll
-	$(OPT) -passes=dot-cfg -disable-output call-function.ll
-	dot -Tpng .main.dot -o call-function_cfg.png
+function-with-multiple-return-values.exe: function-with-multiple-return-values.o
+	$(CXX) function-with-multiple-return-values.o -o function-with-multiple-return-values.exe $(LDFLAGS)
+	./function-with-multiple-return-values.exe 2> function-with-multiple-return-values.ll
+	$(OPT) -passes=dot-cfg -disable-output function-with-multiple-return-values.ll
+	dot -Tpng .main.dot -o function-with-multiple-return-values_cfg.png
 
-call-function.o: call-function.c
-	$(CC) -c call-function.c -o call-function.o $(CFLAGS)
+function-with-multiple-return-values.o: function-with-multiple-return-values.c
+	$(CC) -c function-with-multiple-return-values.c -o function-with-multiple-return-values.o $(CFLAGS)
 
-out.ll: call-function.exe
-	./call-external-function.exe >out.ll 2>&1
+out.ll: function-with-multiple-return-values.exe
+	./function-with-multiple-return-values.exe >out.ll 2>&1
 
 out-phi.ll: out.ll
 	$(OPT) -S -mem2reg <out.ll >out-phi.ll

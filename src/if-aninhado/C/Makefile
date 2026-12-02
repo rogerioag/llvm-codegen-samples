@@ -6,13 +6,13 @@ CFLAGS = -Wall `$(LLVMCFG) --cflags`
 LDFLAGS = -Wall `$(LLVMCFG) --cflags --ldflags --libs core bitwriter`
 
 
-all: main
+all: main.exe
 
-main: clean main.o
+main.exe: main.o
 	$(CXX) main.o -o main.exe $(LDFLAGS)
-	./main.exe > if-aninhado.ll
-	$(OPT) -passes=dot-cfg -disable-output if-aninhado.ll
-	dot -Tpng .main.dot -o if-aninhado_cfg.png
+	./main.exe 2> main.ll
+	$(OPT) -passes=dot-cfg -disable-output main.ll
+	dot -Tpng .main.dot -o main_cfg.png
 
 main.o: main.c
 	$(CC) -c main.c -o main.o $(CFLAGS)
@@ -30,7 +30,4 @@ out-o1.ll: out.ll
 	$(OPT) -S -O1 <out.ll >out-o1.ll
 
 clean:
-	rm -rvf main.o main.exe out*.ll *.bc
-
-clean-proj: clean
-	rm -rvf *.ll *.png .*.dot
+	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot

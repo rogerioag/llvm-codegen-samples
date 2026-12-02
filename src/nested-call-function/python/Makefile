@@ -1,17 +1,28 @@
+PY = python
 CC = clang
+OPT = opt
 
-all: main link compile
+all: lls pngs link compile
 
-main: nested-call-function.py io.c
-	python nested-call-function.py
+lls: nested-call-function.ll io.ll
+
+nested-call-function.ll: nested-call-function.py
+	$(PY) nested-call-function.py
+
+io.ll: io.c
 	$(CC) -fno-discard-value-names -c -S -emit-llvm io.c
 
-link: io.ll nested-call-function.ll
+pngs: nested-call-function.ll
+	$(OPT) -passes=dot-cfg -disable-output nested-call-function.ll
+	dot -Tpng .main.dot -o nested-call-function.ll.png
+
+link: nested-call-function-linked.ll
+
+nested-call-function-linked.ll: io.ll nested-call-function.ll
 	llvm-link -S nested-call-function.ll io.ll -o nested-call-function-linked.ll
 
 compile: nested-call-function-linked.ll
 	$(CC) nested-call-function-linked.ll -o nested-call-function-linked.exe
 
 clean:
-	rm -rvf *.ll *.exe
-
+	rm -f *.ll *.png .*.dot *.exe
