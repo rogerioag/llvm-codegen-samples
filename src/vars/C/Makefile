@@ -1,23 +1,25 @@
-CC = clang-3.5
-CXX = clang++-3.5
-LLVMCFG = llvm-config-3.5
-OPT = opt-3.5
+CC = clang
+CXX = clang++
+LLVMCFG = llvm-config
+OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
 LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags`
 
-
-all: main
-
-
-main: main.o
-	$(CXX) main.o -o main $(LDFLAGS)
-
-main.o: main.c
-	$(CC) -c main.c -o main.o $(CFLAGS)
+all: vars.exe
 
 
-out.ll: main
-	./main >out.ll 2>&1
+vars.exe: vars.o
+	$(CXX) vars.o -o vars.exe $(LDFLAGS)
+	./vars.exe 2> vars.ll
+	$(OPT) -passes=dot-cfg -disable-output vars.ll
+	dot -Tpng .main.dot -o vars_cfg.png
+
+vars.o: vars.c
+	$(CC) -c vars.c -o vars.o $(CFLAGS)
+
+
+out.ll: vars.exe
+	./vars.exe >out.ll 2>&1
 
 
 out-phi.ll: out.ll
@@ -31,5 +33,7 @@ out-o1.ll: out.ll
 
 
 clean:
-	rm -rvf main.o main out*.ll
+	rm -rvf vars.o vars.exe out*.ll *.bc
 
+clean-proj: clean
+	rm -rvf *.ll *.png .*.dot

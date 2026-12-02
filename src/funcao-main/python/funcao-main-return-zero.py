@@ -1,0 +1,76 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*
+
+import llvmlite
+from llvmlite import ir
+from llvmlite import binding as llvm
+
+'''
+Este módulo contém uma função main.
+Será gerado um código em LLVM como este em C:
+
+int main() {
+  return 0;
+}
+
+'''
+
+# Inicialização do LLVM.
+# Parse the major and minor version numbers
+version = [int(p) for p in llvmlite.__version__.split('.')[:2]]
+
+# Only call initialize() on versions older than 0.45
+if version < [0, 45]:
+    llvm.initialize()
+
+llvm.initialize_all_targets()
+llvm.initialize_native_target()
+llvm.initialize_native_asmprinter()
+
+# Cria o módulo.
+module = ir.Module('funcao-main-return-zero.bc')
+
+module.triple = llvm.get_process_triple()
+target = llvm.Target.from_triple(module.triple)
+target_machine = target.create_target_machine()
+module.data_layout = target_machine.target_data
+
+# Declaração da função 'main'.
+main_type = ir.FunctionType(ir.IntType(32), [])
+main = ir.Function(module, main_type, "main")
+
+# Declara o bloco de entrada
+entryBlock = main.append_basic_block('entry')
+endBasicBlock = main.append_basic_block('exit')
+
+
+#Adiciona o bloco de entrada
+builder = ir.IRBuilder(entryBlock)
+
+# Declarando e alocando a variavel 'retorno' com o tipo inteiro
+retorno = builder.alloca(ir.IntType(32))
+
+# Define o alinhamento
+retorno.align = 4
+
+#armazena o 0 na váriavel retorno
+builder.store(ir.Constant(ir.IntType(32), 0), retorno)
+
+# Cria um salto para o bloco de saída
+builder.branch(endBasicBlock)
+
+# Adiciona o bloco de saida
+builder.position_at_end(endBasicBlock)
+
+
+# return 0;
+builder.ret(ir.Constant(ir.IntType(32), 0))
+
+arquivo = open('funcao-main-return-zero.ll', 'w')
+arquivo.write(str(module))
+arquivo.close()
+print(module)
+
+# Shutdown.
+# Finaliza a execução do LLVM.
+llvm.shutdown()

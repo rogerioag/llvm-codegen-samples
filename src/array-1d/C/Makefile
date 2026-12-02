@@ -1,24 +1,24 @@
-CC = clang-3.5
-CXX = clang++-3.5
-LLVMCFG = llvm-config-3.5
-OPT = opt-3.5
+CC = clang
+CXX = clang++
+LLVMCFG = llvm-config
+OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
 LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags`
 
 
-all: main
+all: array-1d.exe
 
+array-1d.exe: array-1d.o
+	$(CXX) array-1d.o -o array-1d.exe $(LDFLAGS)
+	./array-1d.exe 2> array-1d.ll
+	$(OPT) -passes=dot-cfg -disable-output array-1d.ll
+	dot -Tpng .main.dot -o array-1d_cfg.png
 
-main: main.o
-	$(CXX) main.o -o main $(LDFLAGS)
+array-1d.o: array-1d.c
+	$(CC) -c array-1d.c -o array-1d.o $(CFLAGS)
 
-main.o: main.c
-	$(CC) -c main.c -o main.o $(CFLAGS)
-
-
-out.ll: main
-	./main >out.ll 2>&1
-
+out.ll: array-1d.exe
+	./array-1d.exe >out.ll 2>&1
 
 out-phi.ll: out.ll
 	$(OPT) -S -mem2reg <out.ll >out-phi.ll
@@ -29,7 +29,6 @@ out-cfg.ll: out.ll
 out-o1.ll: out.ll
 	$(OPT) -S -O1 <out.ll >out-o1.ll
 
-
 clean:
-	rm -rvf main.o main out*.ll
+	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot
 

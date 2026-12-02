@@ -5,20 +5,19 @@ OPT = opt
 CFLAGS = -Wall `$(LLVMCFG) --cflags`
 LDFLAGS = -Wall `$(LLVMCFG) --libs --system-libs` `$(LLVMCFG) --ldflags`
 
+all: atribuicao.exe
 
-all: main
+atribuicao.exe: atribuicao.o
+	$(CXX) atribuicao.o -o atribuicao.exe $(LDFLAGS)
+	./atribuicao.exe 2> atribuicao.ll
+	$(OPT) -passes=dot-cfg -disable-output atribuicao.ll
+	dot -Tpng .main.dot -o atribuicao_cfg.png
 
+atribuicao.o: atribuicao.c
+	$(CC) -c atribuicao.c -o atribuicao.o $(CFLAGS)
 
-main: main.o
-	$(CXX) main.o -o main $(LDFLAGS)
-
-main.o: main.c
-	$(CC) -c main.c -o main.o $(CFLAGS)
-
-
-out.ll: main
-	./main >out.ll 2>&1
-
+out.ll: atribuicao.exe
+	./atribuicao.exe >out.ll 2>&1
 
 out-phi.ll: out.ll
 	$(OPT) -S -mem2reg <out.ll >out-phi.ll
@@ -30,5 +29,5 @@ out-o1.ll: out.ll
 	$(OPT) -S -O1 <out.ll >out-o1.ll
 
 clean:
-	rm -rvf main.o main out*.ll
+	rm -rvf *.o *.exe out*.ll *.bc *.ll *.png .*.dot
 
