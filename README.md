@@ -1,13 +1,12 @@
 # Exemplos de Geração de Código LLVM [[llvm-codegen-samples](https://github.com/rogerioag/llvm-codegen-samples)]
 
-Repositório de exemplos de geração de código intermediário do [`LLVM`](https://llvm.org/), o [`LLVM-IR`](https://llvm.org/docs/LangRef.htm) utilizando as  `LLVM C API` e [`llvmlite`](https://github.com/numba/llvmlite) (Python).
+Repositório de exemplos de geração de código intermediário do [`LLVM`](https://llvm.org/), o [`LLVM-IR`](https://llvm.org/docs/LangRef.html) utilizando as `LLVM C API` e [`llvmlite`](https://github.com/numba/llvmlite) (Python).
 
 São apresentadas implementações seguindo a nomenclatura:
 
 + **Ref**: De referência exemplo escrito em `C` compilado com o `clang`.
-
 + **C**: Implementação utilizando `LLVM C API`.
-+ **Python**: Implementação utilizando `llvmlite`
++ **Python**: Implementação utilizando `llvmlite`.
 
 Os exemplos estão organizados em ordem crescente de dificuldade:
 
@@ -28,6 +27,11 @@ Os exemplos estão organizados em ordem crescente de dificuldade:
     - [C](src/atribuicao/C)
     - [Python](src/atribuicao/python)
 
++ [Atribuição com Múltiplos Alvos](src/atribuicao-multiplos-alvos)
+    - [Ref](src/atribuicao-multiplos-alvos/ref)
+    - [C](src/atribuicao-multiplos-alvos/C)
+    - [Python](src/atribuicao-multiplos-alvos/python)
+
 + [Instruções Lógicas e Aritméticas](src/instrucoes-logicas-aritmeticas)
     - [Ref](src/instrucoes-logicas-aritmeticas/ref)
     - [C](src/instrucoes-logicas-aritmeticas/C)
@@ -35,7 +39,6 @@ Os exemplos estão organizados em ordem crescente de dificuldade:
 
 + [Coerção](src/coercao)
     - [Ref](src/coercao/ref)
-    - [C](src/coercao/C)
     - [Python](src/coercao/python)
 
 + [Declaração de Array 1d](src/array-1d)
@@ -48,10 +51,45 @@ Os exemplos estão organizados em ordem crescente de dificuldade:
     - [C](src/array-2d/C)
     - [Python](src/array-2d/python)
 
++ [Ponteiros](src/ponteiros)
+    - [Ref](src/ponteiros/ref)
+    - [C](src/ponteiros/C)
+    - [Python](src/ponteiros/python)
+
++ [Estruturas (`struct`)](src/struct)
+    - [Ref](src/struct/ref)
+    - [C](src/struct/C)
+    - [Python](src/struct/python)
+
++ [Strings](src/strings)
+    - [Ref](src/strings/ref)
+    - [C](src/strings/C)
+    - [Python](src/strings/python)
+
 + [Declaração da Função `main`](src/funcao-main)
     - [Ref](src/funcao-main/ref)
     - [C](src/funcao-main/C)
     - [Python](src/funcao-main/python)
+
++ [Comando de Seleção: If Simples](src/if-simples)
+    - [Ref](src/if-simples/ref)
+    - [C](src/if-simples/C)
+    - [Python](src/if-simples/python)
+
++ [Comando de Seleção: If Composto](src/if-composto)
+    - [Ref](src/if-composto/ref)
+    - [C](src/if-composto/C)
+    - [Python](src/if-composto/python)
+
++ [Comando de Seleção: If Composto 2](src/if-composto2)
+    - [Ref](src/if-composto2/ref)
+    - [C](src/if-composto2/C)
+    - [Python](src/if-composto2/python)
+
++ [Comando de Seleção: If Aninhado](src/if-aninhado)
+    - [Ref](src/if-aninhado/ref)
+    - [C](src/if-aninhado/C)
+    - [Python](src/if-aninhado/python)
 
 + [Comando de Seleção: If 1](src/if-1)
     - [Ref](src/if-1/ref)
@@ -64,9 +102,13 @@ Os exemplos estão organizados em ordem crescente de dificuldade:
     - [Python](src/if-2/python)
 
 + [Comando de Seleção: If 3](src/if-3)
-    - [Ref](scr/if-3/ref)
-    - [C](src/if-3/C)
+    - [Ref](src/if-3/ref)
     - [Python](src/if-3/python)
+
++ [Comando de Seleção: Switch](src/switch)
+    - [Ref](src/switch/ref)
+    - [C](src/switch/C)
+    - [Python](src/switch/python)
 
 + [Comando de Seleção: Phi](src/phi)
     - [Ref](src/phi/ref)
@@ -103,6 +145,11 @@ Os exemplos estão organizados em ordem crescente de dificuldade:
     - [C](src/call-function/C)
     - [Python](src/call-function/python)
 
++ [Função com Múltiplos Valores de Retorno](src/function-with-multiple-return-values)
+    - [Ref](src/function-with-multiple-return-values/ref)
+    - [C](src/function-with-multiple-return-values/C)
+    - [Python](src/function-with-multiple-return-values/python)
+
 + [Chamada de Funções Aninhadas: Nested Call Functions](src/nested-call-function)
     - [Ref](src/nested-call-function/ref)
     - [C](src/nested-call-function/C)
@@ -113,22 +160,29 @@ Os exemplos estão organizados em ordem crescente de dificuldade:
     - [C](src/call-external-function/C)
     - [Python](src/call-external-function/python)
 
++ [Chamada a `printf`](src/call-printf)
+    - [Ref](src/call-printf/ref)
+    - [C](src/call-printf/C)
+    - [Python](src/call-printf/python)
+
++ [Chamada a `scanf`](src/call-scanf)
+    - [Ref](src/call-scanf/ref)
+    - [C](src/call-scanf/C)
+    - [Python](src/call-scanf/python)
+
 + [Funções Leia e escreva](src/leia-escreva)
     - [Ref](src/leia-escreva/ref)
     - [C](src/leia-escreva/C)
     - [Python](src/leia-escreva/python)
 
 + [Scanf](src/scanf)
-    - [Ref](src/scanf/ref)
     - [C](src/scanf/C)
     - [Python](src/scanf/python)
 
 + [Exemplo: Hello World](src/hello)
     - [Ref](src/hello/ref)
-    - [C](src/hello/C)
     - [Python](src/hello/python)
 
 + [Exemplo: Sum](src/sum)
-    - [Ref](src/sum/ref)
     - [C](src/sum/C)
     - [Python](src/sum/python)
