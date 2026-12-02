@@ -1,4 +1,4 @@
-# Exemplos de Geração de Código LLVM [[llvm-gencode-samples](https://github.com/rogerioag/llvm-gencode-samples)]
+# Exemplos de Geração de Código LLVM [[llvm-codegen-samples](https://github.com/rogerioag/llvm-codegen-samples)]
 
 Repositório de exemplos de geração de código intermediário do [`LLVM`](https://llvm.org/), o [`LLVM-IR`](https://llvm.org/docs/LangRef.htm) utilizando as  `LLVM C API` e [`llvmlite`](https://github.com/numba/llvmlite) (Python).
 
